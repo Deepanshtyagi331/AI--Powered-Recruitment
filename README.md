@@ -17,8 +17,10 @@ Redesign the hiring process by replacing PDF uploads with **Smart Profile Creati
 - **Routing**: React Router DOM.
 
 ## 📦 Project Structure
-- `/frontend` → React + Vite UI.
-- `/backend` → Express API with JWT authentication and mock data.
+- `/src` → React UI (Vite at root).
+- `/api` → Backend API (Express serverless).
+- `/public` → Assets.
+- `vercel.json` → Unified deployment config.
 - `README.md` → Project documentation.
 
 ## ⚙️ Setup Instructions
@@ -29,25 +31,32 @@ Redesign the hiring process by replacing PDF uploads with **Smart Profile Creati
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-link>
+git clone https://github.com/Deepanshtyagi331/AI--Powered-Recruitment
 cd AI-Powered-Recruitment
 ```
 
-### 2. Setup Backend
+### 2. Install Dependencies
 ```bash
-cd backend
 npm install
-npm start
+cd api && npm install && cd ..
 ```
-The backend will run on `http://localhost:5001`.
 
-### 3. Setup Frontend
+### 3. Local Development
 ```bash
-cd frontend
-npm install
+# Run Frontend
 npm run dev
+
+# Run Backend (simulated)
+cd api && node index.js
 ```
-The frontend will run on `http://localhost:5173` (or the port shown in your terminal).
+The frontend will run on `http://localhost:5173` and the backend on `http://localhost:5001`.
+
+## 🚀 Deployment (Vercel)
+This repository is pre-configured for **one-click Vercel deployment**:
+1. Connect your repository to Vercel.
+2. Vercel will automatically detect the Vite frontend and the `/api` serverless backend.
+3. Add the `JWT_SECRET` environment variable in Vercel if needed.
+4. Click **Deploy**.
 
 ## 🔑 Demo Login (Mandatory)
 For evaluation purposes, use the following credentials to access the recruiter dashboard:
